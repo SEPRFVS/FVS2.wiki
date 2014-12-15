@@ -1,3 +1,6 @@
+## ScreenAdapter.render()
+This method is called every frame, so be very careful about creating new actors in this frame, (you may end up adding hundreds of actors to the stage per second!
+
 ## Actor Actions
 Actors can have an action, move/scale/rotate, these actions have duriations, here is a good tutorial:
 
