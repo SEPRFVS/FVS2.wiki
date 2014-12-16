@@ -9,7 +9,7 @@ http://www.gamefromscratch.com/post/2013/12/09/LibGDX-Tutorial-9-Scene2D-Part-2-
 ## Anonymous Actors
 When using a font or shape renderer, you can add it to an actor, this way you get control of it's z-indexing (based on when it's added to the stage)
 
-    group.addActor(new Actor() {
+    stage.addActor(new Actor() {
         @Override
         public void draw(SpriteBatch batch, float arg1) {
             batch.end();
