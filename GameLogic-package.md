@@ -44,6 +44,18 @@ Implements IPositionable (which was an interface, now an abstract class). Basica
 
 
 ## gameLogic.resource
+In the gameLogic.resource package, all resources used in the game are defined and managed, including Trains and Power-ups(not implemented).  
+
+### ResourceManager 
+Resource manager is responsible for reading in the different types of trains which are stored in a JSON file and then randomly generating a new resource each time a new one is needed by a player.  Once this random resource is added to a player it can then be placed at a station and routed to a destination
+
+### Train
+Train contains that particular trains location and where it is being routed to, as well any stations it has historically visited.  All this information is used to correctly animate the train on screen to the correct location and then verify that a goal has been completed.  Train is an extension of the Resource class which is used to ensure all resources can be stored within a single array that they player can then select from.  It also allows for checking to ensure the player is complying with the restriction on the number of resources that they can possess at any one time.
+
+### PowerUp
+PowerUp was implemented as a holding class to allow the possibility that trains could be powered up as we discussed in assessment 1.  However, due to time constraints it was not fully implemented and Power-ups are not accessible in game.  This has remained, however as it provides strong groundwork from which other code could be built up and easily integrate with other parts of code to allow power-ups.
+
+
 
 ## gameLogic.test
 
