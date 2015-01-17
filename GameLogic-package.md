@@ -26,12 +26,12 @@ The maximum amount of goals a player can hold is currently defined here.
 ## gameLogic.map
 The gameLogic.map package contains all information regarding the generation of the gameMap, but not displaying it.  This includes the main Map class which contains ArrayLists of all stations and connections.  It also parses the JSON file which contains the different stations and connection between them.  The inclusion of station and connection data as JSON data files allows it to be configured using different tools, including the HTML editor that is included within the game scripts for developers.  This makes adjusting the configuration of the map a lot simpler than having to manually enter all information and so saves a considerable amount of time in development.
 
-## Map
+### Map
 
-## Station
+### Station
 Station contain simple information about their name, location and if trains are allowed to stop there.  Stations that cannot be stopped at are stored using the CollisionStation class as supposed to the Station class.  This allows for class type checking in code instead of having to test a boolean value, so allowing the code to run faster.  This allows junctions to be treated as both stations and junctions as necessary when rendering code and also separately in terms of gameLogic with collisions and placing trains.
 
-## Connection
+### Connection
 Connection is used to represent a train line between stations and collision stations.  This class only stores information about the two stations it connects.  Originally, the connection was also to store trains on it and their positions but due to how the game library regards actors which are being animated, it was not possible to reflect the true position of trains on the connection, so this is instead generated as and when necessary, such as to detect if a collision has occurred.
 
 
