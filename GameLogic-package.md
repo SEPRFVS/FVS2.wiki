@@ -58,6 +58,7 @@ Train contains that particular trains location and where it is being routed to, 
 ### PowerUp
 PowerUp was implemented as a holding class to allow the possibility that trains could be powered up as we discussed in assessment 1.  However, due to time constraints it was not fully implemented and Power-ups are not accessible in game.  This has remained, however as it provides strong groundwork from which other code could be built up and easily integrate with other parts of code to allow power-ups.
 
+
 ## gameLogic.Game
 Singleton class, that means only one instance of it can exist during runtime.
 
@@ -67,11 +68,24 @@ Used to initialise players and their goals and resources.
 
 Used to get access to GameState, PlayerManager, GoalManager, Map. Broadcasts when the GameState changes.
 
-## gameLogic.GameState
-This is an enum which is stored and modified in the Game singleton. The four states are Normal, Animating, Routing and Placing. This allows for the same parts of the game to act differently depending on what state the game is in. For example, TopBarController is responsive to the GameState as it uses this to determine which buttons to show or hide. Also, station dialogs are only launched when the game is in its Normal state, you wouldn’t want the dialog appearing when you’re trying to place or route a train. There is also an event which fires off when the GameState changes.
 
+## gameLogic.GameState
+This is an enum which is stored and modified in the Game singleton. The four states are Normal, Animating, Routing and Placing. This allows for the same parts of the game to act differently depending on what state the game is in. For example, TopBarController is responsive to the GameState as it uses this to determine which buttons to show or hide. Also, station dialogs are only launched when the game is in its Normal state, you wouldn’t want the dialog appearing when you’re trying to place or route a train. There is also an event which fires off when the GameState changes (in gameLogic.Game).
+
+
+## gameLogic.Player
+Also part of the main gameLogic package, Player is a representation of each person playing the game.  PlayerManager manages the interfacing between these players and other parts of the game by being able to retrieve the current player and run the necessary code to initiate the changing of players at the end of a turn.  From the individual player it is also possible to access and index of their goals (both current and historic) and all resources that they currently possess.
+
+Also, you can add/remove resources/goals to/from a player.
 
 ## gameLogic.test
-
+Contains all the JUnit tests.
 ## gameLogic.util
+Contains a Tuple class.
+
+## Listeners
+The interfaces for the listeners we use are defined within gameLogic and are implemented in the front end. These are used to react to events which occur within the logic of the game, and allow different functionality to occur as relevant at different times in the game.  PlayerChangedListener, for example, runs when the player has been changed, whilst GoalListener allows for code to run when a goal may have been completed by a train arriving at it’s destination, and the listener is given  list of stations that the train has visited and on which turn.
+
+Listeners can be added or removed to change functionality at different times.  Multiple listeners can also be attached at any time allowing for a greater range of functionality which can contain references to code not normally accessible from where the listener is called, reducing the amount of classes and subclasses required as well as reducing the amount of dependencies between classes at times, so simplifying the code structure greatly.
+
 
