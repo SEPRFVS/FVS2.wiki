@@ -46,6 +46,9 @@ Implements IPositionable (which was an interface, now an abstract class). Basica
 ## gameLogic.resource
 In the gameLogic.resource package, all resources used in the game are defined and managed, including Trains and Power-ups(not implemented).  
 
+### Resource
+Abstract class that is implemented by Train (and PowerUp).
+
 ### ResourceManager 
 Resource manager is responsible for reading in the different types of trains which are stored in a JSON file and then randomly generating a new resource each time a new one is needed by a player.  Once this random resource is added to a player it can then be placed at a station and routed to a destination
 
@@ -55,6 +58,17 @@ Train contains that particular trains location and where it is being routed to, 
 ### PowerUp
 PowerUp was implemented as a holding class to allow the possibility that trains could be powered up as we discussed in assessment 1.  However, due to time constraints it was not fully implemented and Power-ups are not accessible in game.  This has remained, however as it provides strong groundwork from which other code could be built up and easily integrate with other parts of code to allow power-ups.
 
+## gameLogic.Game
+Singleton class, that means only one instance of it can exist during runtime.
+
+The number of players and the maximum amount of turns are defined here.
+
+Used to initialise players and their goals and resources.
+
+Used to get access to GameState, PlayerManager, GoalManager, Map. Broadcasts when the GameState changes.
+
+## gameLogic.GameState
+This is an enum which is stored and modified in the Game singleton. The four states are Normal, Animating, Routing and Placing. This allows for the same parts of the game to act differently depending on what state the game is in. For example, TopBarController is responsive to the GameState as it uses this to determine which buttons to show or hide. Also, station dialogs are only launched when the game is in its Normal state, you wouldn’t want the dialog appearing when you’re trying to place or route a train. There is also an event which fires off when the GameState changes.
 
 
 ## gameLogic.test
