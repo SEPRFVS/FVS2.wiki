@@ -23,6 +23,12 @@ This screen just displays Start game and Exit game buttons/rectangles. This scre
 When Start game button is clicked then the screen is set to GameScreen.
 
 ## GameScreen
+This is where all the magic happens. This screen is used for all of the game. In constructor all the skins, stages, dialogs, controllers etc are initialised.
 
+The render function is responsible for rendering all of the not actor/stage related things and also calling the act and draw methods of the stage.
+
+## fvs.taxe.actor
+### CollisionStationActor
+blah
 
 
