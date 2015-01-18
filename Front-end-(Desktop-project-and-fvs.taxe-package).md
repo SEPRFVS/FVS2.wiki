@@ -27,8 +27,20 @@ This is where all the magic happens. This screen is used for all of the game. In
 
 The render function is responsible for rendering all of the not actor/stage related things and also calling the act and draw methods of the stage.
 
+
 ## fvs.taxe.actor
-### CollisionStationActor
-blah
+Our custom actors extend the Image class which is an actor itself. All our actors sizes and textures are set in these actors as well.
+### StationActor and CollisionStationActor
+Very straight-forward. In the constructor the constructor of Image is called with our desired texture. Listeners to StationActor are added in StationController for handling clicks and hovering.
+### TrainActor
+More complex custom actor. Constructor takes Train as an argument from where we get the paths to the left and right images of that train, these images are stored as Drawable in this class to enable the trains in the game to face either left or right.
+Around the actor the bounds (as a Rectangle) are being constantly updated to enable collision detection.
+This class is also responsible for knowing and updating the facing direction of the train.
+
+
+## fvs.taxe.controller
+### Context
+
+
 
 
