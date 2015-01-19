@@ -5,7 +5,7 @@ In Eclipse go to File -> Import -> Gradle -> Gradle Project. Choose the taxe fol
 3. To set up IntelliJ IDEA, clone the repository into IDEA projects folder (I used terminal for that). Now open up IDEA and select that you'll import a project from a file/folder. Select build.gradle file from FVS2/taxe/core folder. Now IDEA does some importing and downloading.
 4. To setup run environment: Click Run -> Edit configurations... Click on + in upper left. Select Application and use Desktop for the name. See the following screenshot.
 ![Desktop configuration](http://i.imgur.com/518LbYx.png)
-5. To setup JUnit tests make sure core project has dependency on gdx-backend.
+5. To setup JUnit tests make sure core project has dependency on gdx-backend.  This should be configured automatically.
 ![gdx-backend](http://i.imgur.com/UYgne4h.png)
 6. In the run configuration for the tests, the working directory must be set to the assets directory in the core package.
 ![JUnit config](http://i.imgur.com/RtNSQxe.png)
